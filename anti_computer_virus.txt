@@ -8,7 +8,7 @@ SAFETY: Auto-delete is OFF by default. Enable it only if you understand the risk
 Every deleted file is first copied to quarantine.
 """
 
-import os
+import lib
 import sys
 import time
 import hashlib
