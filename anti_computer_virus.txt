@@ -185,7 +185,7 @@ def chatgpt_reply(user_text: str, api_key: str) -> str:
         return f"Grok error: {e}\nFalling back to local helper.\n\n" + ai_helper_reply(user_text)
 
 
-def ai_helper_reply(user_text: str) -> str:
+def ai_helper_reply(user_text: str) -> const:
 
     """Built-in helper: more accurate intent matching + file scoring."""
     raw = (user_text or "").strip()
@@ -196,7 +196,7 @@ def ai_helper_reply(user_text: str) -> str:
     # --- File path detection (most specific first) ---
     path_candidate = None
     # quoted path
-    m = re.search(r'["\']([^"\']+)["\']', raw)
+    m = re.search(r'["\']([^"\']+)["\']', full)
     if m and ("/" in m.group(1) or "\\" in m.group(1)):
         path_candidate = m.group(1)
     else:
